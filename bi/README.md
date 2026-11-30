@@ -1,0 +1,6 @@
+# Sergio — inicio de BI
+Conectar Power BI Desktop a PostgreSQL localhost:5432, base padel_dev, esquema dm. Importar v_match, v_player_match, v_pair_match, v_pair, v_ranking, v_pair_set. No unir las tablas de hechos como muchos-a-muchos: crear dimensiones de fecha, jugador, pareja, torneo, categoría y utilizar relaciones 1:N adecuadas; cada página usa el grano correspondiente. Usar `measures.dax` como punto de partida y contrastar con `kpis.sql`. Marcar visualmente DEMO / SINTÉTICO. Conservar nombres técnicos de contrato; en visuales usar etiquetas españolas.
+
+Primera página: partidos únicos, win rate, partidos por temporada, ranking de parejas, terceros sets. Segunda: jugador, victorias por ronda, evolución de ranking. Tercera: pareja, enfrentamientos, cobertura de stats. Cuarta: contexto. Informes parametrizables de circuito, jugador, pareja y torneo; exportación PDF mediante herramienta docente. No existe .pbix ni informe terminado todavía. 
+
+OLAP: importar `olap/schema.xml` en Schema Workbench o entorno Mondrian compatible, configurar JDBC PostgreSQL, probar consulta MDX y reconciliar con SQL. Es un cubo inicial no verificado en motor Mondrian; crear cubos pareja y ranking adicionales, añadir jerarquías y probar operaciones roll-up, drill-down, slice/dice. Nunca sumar rankings semanales.

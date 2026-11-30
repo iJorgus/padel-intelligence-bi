@@ -1,0 +1,11 @@
+// Tablas importadas con nombres v_match, v_player_match, v_pair_match.
+// Elegir una sola granularidad por visual. Filtrar is_synthetic en el modelo.
+Partidos únicos = CALCULATE(COUNTROWS(v_match), v_match[eligible] = 1)
+Participaciones jugador = SUM(v_player_match[eligible])
+Victorias jugador = SUM(v_player_match[win])
+Win Rate jugador = DIVIDE([Victorias jugador], [Participaciones jugador])
+Participaciones pareja = SUM(v_pair_match[eligible])
+Victorias pareja = SUM(v_pair_match[win])
+Win Rate pareja = DIVIDE([Victorias pareja], [Participaciones pareja])
+Tercer set % = DIVIDE(SUM(v_match[third_set]), [Partidos únicos])
+Cobertura estadísticas = DIVIDE(CALCULATE(SUM(v_pair_match[has_stats]), v_pair_match[eligible] = 1), [Participaciones pareja])

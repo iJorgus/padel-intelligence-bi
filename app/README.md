@@ -1,0 +1,2 @@
+# Simulador (pendiente de Jorge)
+Interfaz prevista: Streamlit. Seleccionar cuatro jugadores distintos de una categoría, fecha de corte y contexto. Consultar historial anterior a la fecha, generar características con el mismo código de entrenamiento y devolver probabilidades de victoria y tercer set. No desplegar ni publicar modelos entrenados con fixture sintético. Las parejas nuevas carecen de histórico conjunto; mostrar incertidumbre y limitar el escenario a categorías/condiciones conocidas. Persistencia opcional en ml.prediction.

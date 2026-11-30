@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Schema name="PadelBI">
+  <Cube name="RendimientoJugadores" cache="true" enabled="true">
+    <Table schema="dm" name="v_player_match"/>
+    <Dimension name="Temporada"><Hierarchy hasAll="true"><Level name="Año" column="season" type="Numeric" uniqueMembers="true"/></Hierarchy></Dimension>
+    <Dimension name="Jugador"><Hierarchy hasAll="true"><Level name="Jugador" column="player_key" nameColumn="player_name" type="Numeric" uniqueMembers="true"/></Hierarchy></Dimension>
+    <Dimension name="Categoria"><Hierarchy hasAll="true"><Level name="Categoría" column="category" uniqueMembers="true"/></Hierarchy></Dimension>
+    <Dimension name="Torneo"><Hierarchy hasAll="true"><Level name="Temporada" column="season" type="Numeric" uniqueMembers="true"/><Level name="Torneo" column="tournament_key" nameColumn="tournament_name" type="Numeric" uniqueMembers="true"/></Hierarchy></Dimension>
+    <Dimension name="Pista"><Hierarchy hasAll="true"><Level name="Tipo" column="court_type" uniqueMembers="true"/></Hierarchy></Dimension>
+    <Dimension name="Origen"><Hierarchy hasAll="true"><Level name="Sintético" column="is_synthetic" type="Boolean" uniqueMembers="true"/></Hierarchy></Dimension>
+    <Measure name="Participaciones" column="eligible" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Victorias" column="win" aggregator="sum" formatString="#,##0"/>
+    <Measure name="Derrotas" column="loss" aggregator="sum" formatString="#,##0"/>
+    <CalculatedMember name="Win Rate" dimension="Measures" formula="IIf([Measures].[Participaciones] = 0, NULL, [Measures].[Victorias] / [Measures].[Participaciones])" formatString="0.0%"/>
+  </Cube>
+</Schema>

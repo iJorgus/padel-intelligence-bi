@@ -1,0 +1,4 @@
+-- Probar contra la versión de Mondrian instalada; cubo inicial.
+SELECT {[Measures].[Participaciones], [Measures].[Victorias], [Measures].[Win Rate]} ON COLUMNS,
+  NON EMPTY [Temporada].[Año].Members ON ROWS
+FROM [RendimientoJugadores];

@@ -1,0 +1,33 @@
+name: Foundation checks
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: padel
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: padel_dev
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd 'pg_isready -U padel' --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: padel
+      PGPASSWORD: local_ci_only
+      PGDATABASE: padel_dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - run: |
+          for file in database/01_schema.sql database/02_load.sql database/03_views.sql data/samples/seed.sql database/04_quality.sql; do psql -v ON_ERROR_STOP=1 -f "$file"; done
+          psql -v ON_ERROR_STOP=1 -c 'CALL dw.load_clean();'
+          psql -v ON_ERROR_STOP=1 -f database/04_quality.sql
+          test "$(psql -Atc 'SELECT count(*) FROM dw.fact_match')" = 180
+      - run: python ml/train.py --allow-synthetic
